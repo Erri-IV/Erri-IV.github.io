@@ -1,0 +1,142 @@
+:root{
+  --paper:#FAFBF9; --ink:#14181A; --muted:#5C6560;
+  --rule:#DFE3DD; --field:#F1F4EF; --flag:#C8422A; --ok:#2F6B4F;
+  --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#101413; --ink:#E8EDE7; --muted:#9AA69C;
+    --rule:#2A312C; --field:#171D1A; --flag:#E8735A; --ok:#6FBF95;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#101413; --ink:#E8EDE7; --muted:#9AA69C;
+  --rule:#2A312C; --field:#171D1A; --flag:#E8735A; --ok:#6FBF95;
+}
+:root[data-theme="light"]{
+  --paper:#FAFBF9; --ink:#14181A; --muted:#5C6560;
+  --rule:#DFE3DD; --field:#F1F4EF; --flag:#C8422A; --ok:#2F6B4F;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:68ch; margin:0 auto; padding:0 24px}
+section{padding-block:44px; border-top:1px solid var(--rule)}
+
+h1,h2{font-family:var(--serif); font-weight:600; text-wrap:balance; margin:0}
+h1{font-size:clamp(1.9rem,5vw,2.6rem); line-height:1.15; letter-spacing:-.015em}
+h2{font-size:clamp(1.25rem,3vw,1.55rem); line-height:1.25; margin-bottom:16px}
+p{margin:0 0 16px; max-width:62ch}
+ul{margin:0 0 16px; padding-left:20px; max-width:62ch}
+li{margin-bottom:7px}
+a{color:inherit; text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--flag); outline-offset:3px; border-radius:2px}
+
+/* barra lingua */
+.langbar{
+  display:flex; justify-content:space-between; align-items:center;
+  gap:16px; padding-block:20px 0; font-family:var(--mono);
+  font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+}
+.langbar .name{color:var(--muted)}
+.langs{display:flex; gap:14px}
+.langs a{text-decoration:none; color:var(--muted); border-bottom:1px solid transparent; padding-bottom:2px}
+.langs a:hover{color:var(--ink)}
+.langs a[aria-current="page"]{color:var(--ink); border-bottom-color:var(--flag)}
+
+header{padding-block:40px 4px}
+.meta{
+  font-family:var(--mono); font-size:12px; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--muted);
+  display:flex; flex-wrap:wrap; gap:6px 16px; margin-bottom:22px;
+}
+.lede{font-size:1.12rem; max-width:58ch; margin-top:18px}
+.lede strong{font-weight:600}
+
+.label{
+  font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted); margin:0 0 14px;
+}
+
+.scroll{overflow-x:auto; margin-bottom:18px}
+table{border-collapse:collapse; width:100%; font-size:15px}
+th,td{text-align:left; padding:8px 14px 8px 0; border-bottom:1px solid var(--rule); vertical-align:top}
+th{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:400}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.ok{color:var(--ok)}
+
+.note{
+  border-left:2px solid var(--flag); padding:2px 0 2px 16px;
+  margin:20px 0; max-width:60ch; font-size:15.5px; color:var(--muted);
+}
+.note strong{color:var(--ink)}
+
+.cta{display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin-top:20px}
+.cta a{
+  font-family:var(--mono); font-size:13px; letter-spacing:.04em;
+  border:1px solid var(--ink); padding:12px 20px; text-decoration:none;
+  transition:background .15s ease, color .15s ease;
+}
+.cta a:hover{background:var(--ink); color:var(--paper)}
+.cta a.plain{border:none; padding:12px 0; text-decoration:underline}
+.cta a.plain:hover{background:none; color:var(--flag)}
+/* frase differenziante: e' l'elemento distintivo, deve staccarsi dal resto */
+.pull{
+  font-family:var(--serif); font-size:clamp(1.3rem,3.2vw,1.6rem);
+  line-height:1.3; font-weight:600; text-wrap:balance;
+  border-left:4px solid var(--flag); padding:4px 0 4px 20px;
+  margin:28px 0; max-width:50ch;
+}
+
+/* qualifica il visitatore: e' il cliente giusto? */
+.who{
+  border:1px solid var(--rule); padding:20px 22px;
+  margin-top:28px; max-width:60ch;
+}
+.who .label{margin-bottom:12px}
+.who ul{list-style:none; margin:0; padding:0}
+.who li{position:relative; padding-left:26px; margin-bottom:6px}
+.who li:last-child{margin-bottom:0}
+.who li::before{
+  content:"\2713"; position:absolute; left:0;
+  color:var(--ok); font-weight:700;
+}
+
+footer{border-top:1px solid var(--rule); padding-block:26px 48px; color:var(--muted); font-size:14px}
+footer p{margin:0 0 8px}
+footer p:last-child{margin-bottom:0}
+footer a{font-family:var(--mono); font-size:13px; color:var(--ink)}
+.legal{font-size:12.5px; color:var(--muted); padding-top:6px}
+.legal a{font-family:var(--sans); font-size:12.5px; color:var(--muted)}
+.legal a:hover{color:var(--ink)}
+
+/* indirizzo in chiaro: mailto: funziona solo con un client di posta
+   configurato, quindi l'indirizzo deve restare leggibile e copiabile */
+.mail{
+  font-family:var(--mono); font-size:13px; color:var(--muted);
+  margin-top:14px; letter-spacing:.01em;
+}
+.mail a{color:var(--ink); text-decoration:underline}
+.mail a:hover{color:var(--flag)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+caption.srcap{
+  text-align:left; font-family:var(--mono); font-size:11px;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+  padding-bottom:9px;
+}
+
+.bio{display:flex; gap:22px; align-items:flex-start; flex-wrap:wrap}
+.bio p{margin-bottom:12px}
+.bio p:last-child{margin-bottom:0}
+.bio > div{flex:1 1 320px}
+.avatar{
+  width:104px; height:104px; border-radius:50%; object-fit:cover;
+  border:1px solid var(--rule); flex:0 0 auto; background:var(--field);
+}
